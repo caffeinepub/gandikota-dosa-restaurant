@@ -89,10 +89,126 @@ export class ExternalBlob {
         return this;
     }
 }
+export interface Message {
+    id: bigint;
+    name: string;
+    message: string;
+}
+export interface Rating {
+    id: bigint;
+    name: string;
+    comment: string;
+    stars: bigint;
+}
 export interface backendInterface {
+    deleteMessage(id: bigint): Promise<void>;
+    deleteRating(id: bigint): Promise<void>;
+    getAllMessages(): Promise<Array<Message>>;
+    getAllRatings(): Promise<Array<Rating>>;
+    getAverageRating(): Promise<number>;
+    submitMessage(name: string, message: string): Promise<boolean>;
+    submitRating(stars: bigint, name: string, comment: string): Promise<boolean>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async deleteMessage(arg0: bigint): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.deleteMessage(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.deleteMessage(arg0);
+            return result;
+        }
+    }
+    async deleteRating(arg0: bigint): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.deleteRating(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.deleteRating(arg0);
+            return result;
+        }
+    }
+    async getAllMessages(): Promise<Array<Message>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAllMessages();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAllMessages();
+            return result;
+        }
+    }
+    async getAllRatings(): Promise<Array<Rating>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAllRatings();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAllRatings();
+            return result;
+        }
+    }
+    async getAverageRating(): Promise<number> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAverageRating();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAverageRating();
+            return result;
+        }
+    }
+    async submitMessage(arg0: string, arg1: string): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.submitMessage(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.submitMessage(arg0, arg1);
+            return result;
+        }
+    }
+    async submitRating(arg0: bigint, arg1: string, arg2: string): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.submitRating(arg0, arg1, arg2);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.submitRating(arg0, arg1, arg2);
+            return result;
+        }
+    }
 }
 export interface CreateActorOptions {
     agent?: Agent;

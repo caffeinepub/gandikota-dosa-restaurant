@@ -17,7 +17,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['Playfair Display', 'Georgia', 'serif'],
-        body: ['DM Sans', 'system-ui', 'sans-serif'],
+        body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "oklch(var(--border))",
@@ -70,16 +70,19 @@ export default {
           border: "oklch(var(--sidebar-border))",
           ring: "oklch(var(--sidebar-ring))",
         },
-        // Restaurant brand colors
-        restaurant: {
-          cream: '#F4EBDD',
-          brown: '#2B1B14',
-          accent: '#B56A16',
-          muted: '#5B4A3F',
-          footer: '#3A231A',
-          band: '#B56A16',
-          'card-bg': '#F7F0E6',
-          'light-cream': '#F7F1E8',
+        // Indian Bawarchi brand palette
+        bw: {
+          dark: '#1F2528',
+          darker: '#262C30',
+          orange: '#B55A2A',
+          terra: '#9E4B26',
+          cta: '#C66A2F',
+          sand: '#E8D2A7',
+          offwhite: '#F2F2F2',
+          muted: '#B9C0C3',
+          deepbrown: '#2B2320',
+          gold: '#D9A441',
+          footer: '#181F22',
         },
       },
       borderRadius: {
@@ -88,9 +91,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(0,0,0,0.05)",
-        warm: "0 4px 24px 0 rgba(43,27,20,0.12)",
-        card: "0 2px 16px 0 rgba(43,27,20,0.08)",
+        warm: "0 4px 32px 0 rgba(0,0,0,0.22)",
+        card: "0 2px 16px 0 rgba(0,0,0,0.12)",
+        glow: "0 0 24px 0 rgba(197,106,47,0.3)",
       },
       keyframes: {
         "accordion-down": {
@@ -101,15 +104,10 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(24px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.6s ease-out forwards",
       },
     },
   },

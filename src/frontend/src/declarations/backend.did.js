@@ -8,10 +8,52 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const Message = IDL.Record({
+  'id' : IDL.Nat,
+  'name' : IDL.Text,
+  'message' : IDL.Text,
+});
+export const Rating = IDL.Record({
+  'id' : IDL.Nat,
+  'name' : IDL.Text,
+  'comment' : IDL.Text,
+  'stars' : IDL.Nat,
+});
+
+export const idlService = IDL.Service({
+  'deleteMessage' : IDL.Func([IDL.Nat], [], []),
+  'deleteRating' : IDL.Func([IDL.Nat], [], []),
+  'getAllMessages' : IDL.Func([], [IDL.Vec(Message)], ['query']),
+  'getAllRatings' : IDL.Func([], [IDL.Vec(Rating)], ['query']),
+  'getAverageRating' : IDL.Func([], [IDL.Float64], ['query']),
+  'submitMessage' : IDL.Func([IDL.Text, IDL.Text], [IDL.Bool], []),
+  'submitRating' : IDL.Func([IDL.Nat, IDL.Text, IDL.Text], [IDL.Bool], []),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const Message = IDL.Record({
+    'id' : IDL.Nat,
+    'name' : IDL.Text,
+    'message' : IDL.Text,
+  });
+  const Rating = IDL.Record({
+    'id' : IDL.Nat,
+    'name' : IDL.Text,
+    'comment' : IDL.Text,
+    'stars' : IDL.Nat,
+  });
+  
+  return IDL.Service({
+    'deleteMessage' : IDL.Func([IDL.Nat], [], []),
+    'deleteRating' : IDL.Func([IDL.Nat], [], []),
+    'getAllMessages' : IDL.Func([], [IDL.Vec(Message)], ['query']),
+    'getAllRatings' : IDL.Func([], [IDL.Vec(Rating)], ['query']),
+    'getAverageRating' : IDL.Func([], [IDL.Float64], ['query']),
+    'submitMessage' : IDL.Func([IDL.Text, IDL.Text], [IDL.Bool], []),
+    'submitRating' : IDL.Func([IDL.Nat, IDL.Text, IDL.Text], [IDL.Bool], []),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };
