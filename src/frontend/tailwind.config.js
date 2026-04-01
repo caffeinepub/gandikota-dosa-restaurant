@@ -7,17 +7,11 @@ export default {
   darkMode: ["class"],
   content: ["index.html", "src/**/*.{js,ts,jsx,tsx,html,css}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
+    container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
     extend: {
       fontFamily: {
-        display: ['Playfair Display', 'Georgia', 'serif'],
-        body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ["Playfair Display", "Georgia", "serif"],
+        body: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
       },
       colors: {
         border: "oklch(var(--border))",
@@ -25,41 +19,14 @@ export default {
         ring: "oklch(var(--ring) / <alpha-value>)",
         background: "oklch(var(--background))",
         foreground: "oklch(var(--foreground))",
-        primary: {
-          DEFAULT: "oklch(var(--primary) / <alpha-value>)",
-          foreground: "oklch(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "oklch(var(--secondary) / <alpha-value>)",
-          foreground: "oklch(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "oklch(var(--destructive) / <alpha-value>)",
-          foreground: "oklch(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "oklch(var(--muted) / <alpha-value>)",
-          foreground: "oklch(var(--muted-foreground) / <alpha-value>)",
-        },
-        accent: {
-          DEFAULT: "oklch(var(--accent) / <alpha-value>)",
-          foreground: "oklch(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "oklch(var(--popover))",
-          foreground: "oklch(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "oklch(var(--card))",
-          foreground: "oklch(var(--card-foreground))",
-        },
-        chart: {
-          1: "oklch(var(--chart-1))",
-          2: "oklch(var(--chart-2))",
-          3: "oklch(var(--chart-3))",
-          4: "oklch(var(--chart-4))",
-          5: "oklch(var(--chart-5))",
-        },
+        primary: { DEFAULT: "oklch(var(--primary) / <alpha-value>)", foreground: "oklch(var(--primary-foreground))" },
+        secondary: { DEFAULT: "oklch(var(--secondary) / <alpha-value>)", foreground: "oklch(var(--secondary-foreground))" },
+        destructive: { DEFAULT: "oklch(var(--destructive) / <alpha-value>)", foreground: "oklch(var(--destructive-foreground))" },
+        muted: { DEFAULT: "oklch(var(--muted) / <alpha-value>)", foreground: "oklch(var(--muted-foreground) / <alpha-value>)" },
+        accent: { DEFAULT: "oklch(var(--accent) / <alpha-value>)", foreground: "oklch(var(--accent-foreground))" },
+        popover: { DEFAULT: "oklch(var(--popover))", foreground: "oklch(var(--popover-foreground))" },
+        card: { DEFAULT: "oklch(var(--card))", foreground: "oklch(var(--card-foreground))" },
+        chart: { 1: "oklch(var(--chart-1))", 2: "oklch(var(--chart-2))", 3: "oklch(var(--chart-3))", 4: "oklch(var(--chart-4))", 5: "oklch(var(--chart-5))" },
         sidebar: {
           DEFAULT: "oklch(var(--sidebar))",
           foreground: "oklch(var(--sidebar-foreground))",
@@ -70,19 +37,21 @@ export default {
           border: "oklch(var(--sidebar-border))",
           ring: "oklch(var(--sidebar-ring))",
         },
-        // Indian Bawarchi brand palette
-        bw: {
-          dark: '#1F2528',
-          darker: '#262C30',
-          orange: '#B55A2A',
-          terra: '#9E4B26',
-          cta: '#C66A2F',
-          sand: '#E8D2A7',
-          offwhite: '#F2F2F2',
-          muted: '#B9C0C3',
-          deepbrown: '#2B2320',
-          gold: '#D9A441',
-          footer: '#181F22',
+        gd: {
+          dark: "#1C1008",
+          darkbrown: "#2B1A0D",
+          orange: "#D4601A",
+          saffron: "#E8831A",
+          turmeric: "#F0A830",
+          gold: "#C8891A",
+          cream: "#FDF3E3",
+          warmcream: "#F5E4C8",
+          sand: "#E8D0A0",
+          brown: "#7A3D0E",
+          deepbrown: "#3D1F08",
+          muted: "#A09080",
+          offwhite: "#FAFAF5",
+          green: "#2D6A4F",
         },
       },
       borderRadius: {
@@ -91,19 +60,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        warm: "0 4px 32px 0 rgba(0,0,0,0.22)",
-        card: "0 2px 16px 0 rgba(0,0,0,0.12)",
-        glow: "0 0 24px 0 rgba(197,106,47,0.3)",
+        warm: "0 4px 32px 0 rgba(100,40,0,0.18)",
+        card: "0 2px 16px 0 rgba(100,40,0,0.10)",
+        glow: "0 0 28px 0 rgba(212,96,26,0.28)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
+        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
